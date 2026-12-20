@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mira • Garden House</title>
+<link rel="stylesheet" href="/static/style.css"></head><body>
+<main>
+<header><div><strong>Mira</strong> &nbsp; / &nbsp; Garden House · Jaipur</div><small id="mode">Local demo</small></header>
+<section><article>
+<div class="row" style="justify-content:space-between"><span class="tag">GUEST CONVERSATION</span><div id="wave"></div></div>
+<h1>How can I help?</h1>
+<div id="controls" class="row"><select id="voice" aria-label="Voice"></select><button id="test">Test voice</button><button id="repeat">Replay</button><button id="stop">Stop</button><label><input type="checkbox" checked id="read"> Speak replies</label></div>
+<div id="chat" role="log"></div>
+<div id="quick" class="row"><button>Compare rooms</button><button>Breakfast and Wi-Fi</button><button>When will housekeeping come?</button><button>What should I pack for Jaipur?</button><button>Status</button><button>Discard</button></div>
+<div id="status" role="status">Test the voice first. Tap Speak once per question.</div>
+<form class="row"><button type="button" id="talk">● Speak</button><input type="text" id="box" maxlength="350" placeholder="Or type a question…" aria-label="Message"><button class="primary">Send</button></form>
+</article>
+<aside><span class="tag">STAFF VIEW · SIMULATION</span><h2>Front desk</h2>
+<small>Reservations and requests from this browser</small>
+<div id="desk"></div>
+<button id="refresh">Refresh desk</button>
+<div class="item"><span class="tag">TRY A MULTI-TURN STAY</span><p>“I need a room tomorrow for two nights.”</p><p>“Three guests under 5000 rupees.”</p><p>“Make it three nights.”</p><p>“Confirm.”</p></div>
+</aside></section>
+<footer>Fictional hotel · English · Use invented details only. Browser speech may use online services. Groq mode sends general questions and hotel FAQ text to Groq. Prefix a question with “Ask Mira” to request AI advice. Demo records stay in local SQLite. No real bookings, staff alerts or calls.</footer>
+</main>
+<script src="/static/app.js"></script></body></html>

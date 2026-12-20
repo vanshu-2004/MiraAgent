@@ -1,0 +1,43 @@
+
+*{box-sizing:border-box}
+body{background:#f6f4ed;color:#173e37;font:16px/1.5 system-ui;margin:0}
+main{max-width:1120px;margin:auto;padding:24px}
+header,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;margin-bottom:20px}
+strong{font:34px Georgia}
+small,label,footer{font-size:13px}
+section{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
+article,aside{background:white;border:1px solid #dddcd1;border-radius:20px;padding:22px;min-width:0}
+aside{background:#103f39;color:#fffbec}
+h1,h2{font:30px Georgia;margin:6px 0 15px}
+h2{font-size:25px}
+button,select,input{font:inherit;color:inherit;border:1px solid #ccd8d2;border-radius:12px;background:white;padding:10px;cursor:pointer}
+button:hover{box-shadow:0 0 0 2px #b79050}
+button:disabled{opacity:.6}
+.primary,.mine{background:#15584c;color:white}
+.primary{padding-inline:20px}
+#chat{height:310px;overflow:auto;padding-right:8px;margin:12px 0}
+.bubble{border-radius:15px;padding:12px 16px;width:fit-content;max-width:90%;margin-bottom:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{background:#eff3ef}
+input[type=text]{flex:1;min-width:130px;cursor:text}
+.tag{letter-spacing:2px;font-size:11px;font-weight:bold;color:#976022}
+aside .tag{color:#e7c790}
+aside button,aside select{color:#153e36;font-size:14px;padding:7px}
+#status{margin:10px 0;color:#7c5219;min-height:24px;font-size:14px}
+.item{border-top:1px solid #ffffff40;margin:15px 0;padding-top:12px;overflow-wrap:anywhere}
+.item div{margin:7px 0}
+#voice{max-width:210px}
+#quick button,#controls>*{font-size:13px;padding:7px}
+footer{margin-top:18px}
+#talk{background:#edce93;border:0;font-weight:bold}
+#wave{height:35px;display:flex;align-items:center;gap:4px}
+i{display:block;width:4px;border-radius:8px;background:#b88743}
+.active i{animation:pulse .55s infinite alternate}
+@keyframes pulse{to{height:5px}
+}
+@media(max-width:780px){section{grid-template-columns:1fr}
+main{padding:10px}
+article,aside{padding:15px}
+#chat{height:245px}
+}
+
