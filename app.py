@@ -27,9 +27,17 @@ async def lifespan(app: FastAPI):
     mira.init()
     yield
 
-
 app = FastAPI(title="Mira Hotel Reception", lifespan=lifespan)
-app.add_middleware(TrustedHostMiddleware, allowed_hosts=["localhost", "127.0.0.1"])
+
+app.add_middleware(
+    TrustedHostMiddleware,
+    allowed_hosts=[
+        "localhost",
+        "127.0.0.1",
+        "miraagent.onrender.com"
+    ]
+)
+
 app.mount("/static", StaticFiles(directory=frontend), name="static")
 
 
