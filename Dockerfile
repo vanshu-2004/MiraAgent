@@ -11,8 +11,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 RUN useradd -m mira && mkdir -p /data && chown mira:mira /data
-
-COPY app.py mira.py concierge.py hotel.json ./
+COPY app.py booking.py mira.py concierge.py hotel.json ./
 
 COPY frontend/ ./frontend/
 
