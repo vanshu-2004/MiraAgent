@@ -1,43 +1,1252 @@
 
-*{box-sizing:border-box}
-body{background:#f6f4ed;color:#173e37;font:16px/1.5 system-ui;margin:0}
-main{max-width:1120px;margin:auto;padding:24px}
-header,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-header{justify-content:space-between;margin-bottom:20px}
-strong{font:34px Georgia}
-small,label,footer{font-size:13px}
-section{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
-article,aside{background:white;border:1px solid #dddcd1;border-radius:20px;padding:22px;min-width:0}
-aside{background:#103f39;color:#fffbec}
-h1,h2{font:30px Georgia;margin:6px 0 15px}
-h2{font-size:25px}
-button,select,input{font:inherit;color:inherit;border:1px solid #ccd8d2;border-radius:12px;background:white;padding:10px;cursor:pointer}
-button:hover{box-shadow:0 0 0 2px #b79050}
-button:disabled{opacity:.6}
-.primary,.mine{background:#15584c;color:white}
-.primary{padding-inline:20px}
-#chat{height:310px;overflow:auto;padding-right:8px;margin:12px 0}
-.bubble{border-radius:15px;padding:12px 16px;width:fit-content;max-width:90%;margin-bottom:12px;white-space:pre-wrap;overflow-wrap:anywhere}
-.bot{background:#eff3ef}
-input[type=text]{flex:1;min-width:130px;cursor:text}
-.tag{letter-spacing:2px;font-size:11px;font-weight:bold;color:#976022}
-aside .tag{color:#e7c790}
-aside button,aside select{color:#153e36;font-size:14px;padding:7px}
-#status{margin:10px 0;color:#7c5219;min-height:24px;font-size:14px}
-.item{border-top:1px solid #ffffff40;margin:15px 0;padding-top:12px;overflow-wrap:anywhere}
-.item div{margin:7px 0}
-#voice{max-width:210px}
-#quick button,#controls>*{font-size:13px;padding:7px}
-footer{margin-top:18px}
-#talk{background:#edce93;border:0;font-weight:bold}
-#wave{height:35px;display:flex;align-items:center;gap:4px}
-i{display:block;width:4px;border-radius:8px;background:#b88743}
-.active i{animation:pulse .55s infinite alternate}
-@keyframes pulse{to{height:5px}
+/* --------------------------------------------------
+   1. Global configuration
+-------------------------------------------------- */
+
+* {
+
+    box-sizing: border-box;
+
 }
-@media(max-width:780px){section{grid-template-columns:1fr}
-main{padding:10px}
-article,aside{padding:15px}
-#chat{height:245px}
+
+:root {
+
+    --background: #f6f4ed;
+
+    --primary: #103f39;
+
+    --secondary: #15584c;
+
+    --gold: #d8b471;
+
+    --light-gold: #f2d9a3;
+
+    --white: #ffffff;
+
+    --text: #173e37;
+
+    --muted: #667b75;
+
+    --border: #dddcd1;
+
+    --light-green: #eff5f1;
+
+}
+
+body {
+
+    margin: 0;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    font-size: 16px;
+
+    line-height: 1.5;
+
+}
+
+main {
+
+    max-width: 1200px;
+
+    margin: auto;
+
+    padding: 28px;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+
+/* --------------------------------------------------
+   2. Header
+-------------------------------------------------- */
+
+header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 25px;
+
+}
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+}
+
+.brand strong {
+
+    font-family: Georgia, serif;
+
+    font-size: 42px;
+
+    font-weight: 500;
+
+    color: var(--primary);
+
+}
+
+.brand span {
+
+    font-size: 14px;
+
+    color: var(--muted);
+
+    border-left: 1px solid #b6c5be;
+
+    padding-left: 15px;
+
+}
+
+#mode {
+
+    background: #e4eee8;
+
+    border: 1px solid #ccded3;
+
+    color: var(--secondary);
+
+    padding: 9px 15px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+
+}
+
+
+/* --------------------------------------------------
+   3. Dashboard layout
+-------------------------------------------------- */
+
+.dashboard {
+
+    display: grid;
+
+    grid-template-columns: 1.65fr 1fr;
+
+    gap: 22px;
+
+    align-items: start;
+
+}
+
+article,
+
+aside {
+
+    min-width: 0;
+
+    border-radius: 22px;
+
+    padding: 25px;
+
+    border: 1px solid var(--border);
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+
+}
+
+article {
+
+    background: var(--white);
+
+}
+
+aside {
+
+    background: var(--primary);
+
+    color: #fffbec;
+
+}
+
+.row {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+}
+
+.top-row {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+.tag {
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+    letter-spacing: 2px;
+
+    color: #976022;
+
+}
+
+aside .tag {
+
+    color: var(--light-gold);
+
+}
+
+
+/* --------------------------------------------------
+   4. Typography
+-------------------------------------------------- */
+
+h1,
+
+h2,
+
+h3 {
+
+    font-family: Georgia, serif;
+
+    font-weight: 400;
+
+}
+
+h1 {
+
+    font-size: 34px;
+
+    line-height: 1.2;
+
+    margin: 12px 0;
+
+}
+
+h2 {
+
+    font-size: 28px;
+
+    margin: 10px 0 18px;
+
+}
+
+h3 {
+
+    font-size: 22px;
+
+    margin: 0 0 8px;
+
+}
+
+.subtitle {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    margin-bottom: 20px;
+
+}
+
+small {
+
+    font-size: 13px;
+
+}
+
+label {
+
+    font-size: 14px;
+
+}
+
+
+/* --------------------------------------------------
+   5. Buttons and inputs
+-------------------------------------------------- */
+
+button,
+
+select,
+
+input {
+
+    font-family: inherit;
+
+    font-size: 15px;
+
+    color: var(--text);
+
+    border: 1px solid #ccd8d2;
+
+    border-radius: 12px;
+
+    background: var(--white);
+
+    padding: 11px 14px;
+
+    transition: all 0.2s ease;
+
+}
+
+button,
+
+select {
+
+    cursor: pointer;
+
+}
+
+button:hover {
+
+    border-color: var(--gold);
+
+    box-shadow: 0 0 0 2px rgba(216, 180, 113, 0.3);
+
+}
+
+button:active {
+
+    transform: scale(0.98);
+
+}
+
+button:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+button:focus-visible,
+
+input:focus,
+
+select:focus {
+
+    outline: 2px solid var(--gold);
+
+    outline-offset: 2px;
+
+}
+
+.primary {
+
+    background: var(--secondary);
+
+    color: var(--white);
+
+    border-color: var(--secondary);
+
+    padding-inline: 22px;
+
+    font-weight: 600;
+
+}
+
+.primary:hover {
+
+    background: var(--primary);
+
+}
+
+
+/* --------------------------------------------------
+   6. Voice controls
+-------------------------------------------------- */
+
+#controls {
+
+    margin-bottom: 18px;
+
+}
+
+#controls button,
+
+#controls select {
+
+    font-size: 13px;
+
+    padding: 8px 10px;
+
+}
+
+#controls label {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 5px;
+
+    font-size: 13px;
+
+}
+
+#read {
+
+    accent-color: var(--secondary);
+
+}
+
+#voice {
+
+    max-width: 210px;
+
+}
+
+#talk {
+
+    background: var(--light-gold);
+
+    color: #493613;
+
+    font-weight: bold;
+
+    border: none;
+
+    min-height: 45px;
+
+}
+
+#talk[aria-pressed="true"] {
+
+    background: #b33f38;
+
+    color: white;
+
+}
+
+
+/* --------------------------------------------------
+   7. Voice waveform animation
+-------------------------------------------------- */
+
+#wave {
+
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+}
+
+#wave i {
+
+    display: block;
+
+    width: 4px;
+
+    background: #b88743;
+
+    border-radius: 8px;
+
+}
+
+#wave.active i {
+
+    animation: pulse 0.55s infinite alternate;
+
+}
+
+@keyframes pulse {
+
+    to {
+
+        height: 5px;
+
+    }
+
+}
+
+
+/* --------------------------------------------------
+   8. Chat conversation
+-------------------------------------------------- */
+
+#chat {
+
+    height: 340px;
+
+    overflow-y: auto;
+
+    padding: 15px;
+
+    margin: 16px 0;
+
+    border-radius: 16px;
+
+    background: #fafbf9;
+
+    border: 1px solid #e5ebe6;
+
+    scroll-behavior: smooth;
+
+}
+
+#chat::-webkit-scrollbar {
+
+    width: 6px;
+
+}
+
+#chat::-webkit-scrollbar-thumb {
+
+    background: #b4c7bd;
+
+    border-radius: 10px;
+
+}
+
+.bubble {
+
+    width: fit-content;
+
+    max-width: 90%;
+
+    padding: 13px 17px;
+
+    margin-bottom: 15px;
+
+    font-size: 15px;
+
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+
+    overflow-wrap: anywhere;
+
+}
+
+.bot {
+
+    background: #e8f1eb;
+
+    color: #173e37;
+
+    border-radius: 16px 16px 16px 4px;
+
+}
+
+.mine {
+
+    background: var(--secondary);
+
+    color: white;
+
+    margin-left: auto;
+
+    border-radius: 16px 16px 4px 16px;
+
+}
+
+
+/* --------------------------------------------------
+   9. Quick questions
+-------------------------------------------------- */
+
+#quick {
+
+    gap: 8px;
+
+    margin-top: 15px;
+
+}
+
+#quick button {
+
+    font-size: 13px;
+
+    padding: 8px 12px;
+
+    border-radius: 25px;
+
+    background: #f6f8f5;
+
+}
+
+#quick button:hover {
+
+    background: #e2ede6;
+
+    border-color: var(--secondary);
+
+}
+
+
+/* --------------------------------------------------
+   10. Booking and payment choices
+-------------------------------------------------- */
+
+#choices:not(:empty) {
+
+    margin: 16px 0;
+
+    padding: 14px;
+
+    background: #f1f6f2;
+
+    border-radius: 12px;
+
+}
+
+#choices button {
+
+    background: #e6f2ed;
+
+    font-size: 14px;
+
+    border-color: #80afa0;
+
+    font-weight: 600;
+
+}
+
+#choices button:hover {
+
+    background: var(--secondary);
+
+    color: white;
+
+}
+
+#choices small {
+
+    flex-basis: 100%;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: var(--primary);
+
+}
+
+
+/* --------------------------------------------------
+   11. Microphone status
+-------------------------------------------------- */
+
+#status {
+
+    margin: 14px 0;
+
+    color: #80581d;
+
+    min-height: 24px;
+
+    font-size: 14px;
+
+    font-weight: 500;
+
+}
+
+
+/* --------------------------------------------------
+   12. Chat message input
+-------------------------------------------------- */
+
+#chatForm {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+#box {
+
+    flex: 1;
+
+    min-width: 130px;
+
+    height: 46px;
+
+    font-size: 16px;
+
+}
+
+#box::placeholder {
+
+    color: #899993;
+
+}
+
+
+/* --------------------------------------------------
+   13. Guest registration form
+-------------------------------------------------- */
+
+#guest {
+
+    margin-top: 22px;
+
+    padding: 20px;
+
+    border-radius: 16px;
+
+    background: #f5f5ed;
+
+    border: 1px solid #e5ddc9;
+
+}
+
+#guest h2 {
+
+    font-family: Arial, sans-serif;
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    margin-bottom: 10px;
+
+}
+
+#guest p {
+
+    font-size: 14px;
+
+    color: #566b62;
+
+}
+
+.formgrid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 16px;
+
+    margin: 18px 0;
+
+}
+
+.formgrid label {
+
+    display: block;
+
+    min-width: 0;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+.formgrid input,
+
+.formgrid select {
+
+    display: block;
+
+    width: 100%;
+
+    margin-top: 7px;
+
+    font-size: 16px;
+
+    min-width: 0;
+
+}
+
+#guest button {
+
+    font-size: 14px;
+
+}
+
+.privacy-note {
+
+    background: #e8ede4;
+
+    padding: 12px;
+
+    border-radius: 10px;
+
+    font-size: 13px !important;
+
+}
+
+#guestError {
+
+    display: block;
+
+    color: #b03324;
+
+    margin-top: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* --------------------------------------------------
+   14. Hotel inventory dashboard
+-------------------------------------------------- */
+
+#inventory {
+
+    border-top: 1px solid #ffffff40;
+
+    border-bottom: 1px solid #ffffff40;
+
+    padding: 18px 0;
+
+    margin: 18px 0;
+
+}
+
+#stockDay {
+
+    color: #e2e8df;
+
+}
+
+.counts {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    margin: 16px 0;
+
+}
+
+.counts > div {
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+
+    padding: 16px;
+
+    border-radius: 15px;
+
+}
+
+.counts strong {
+
+    display: block;
+
+    font-family: Georgia, serif;
+
+    font-size: 44px;
+
+    font-weight: 400;
+
+    color: var(--light-gold);
+
+    margin: 6px 0;
+
+}
+
+.counts small {
+
+    color: #dce6df;
+
+}
+
+.total-rooms {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    padding: 12px;
+
+    border-radius: 12px;
+
+}
+
+.total-rooms strong {
+
+    font-size: 25px;
+
+    color: var(--light-gold);
+
+}
+
+
+/* --------------------------------------------------
+   15. Booking and service history
+-------------------------------------------------- */
+
+.desk-note {
+
+    font-size: 13px;
+
+    color: #cbdad4;
+
+}
+
+.item {
+
+    border-top: 1px solid #ffffff40;
+
+    margin: 16px 0;
+
+    padding-top: 15px;
+
+    overflow-wrap: anywhere;
+
+    font-size: 15px;
+
+}
+
+.item > div {
+
+    margin: 9px 0;
+
+    font-size: 14px;
+
+}
+
+aside button,
+
+aside select {
+
+    color: var(--primary);
+
+    font-size: 14px;
+
+    padding: 9px 12px;
+
+    margin: 5px 5px 5px 0;
+
+    max-width: 100%;
+
+}
+
+#refresh {
+
+    width: 100%;
+
+    background: var(--light-gold);
+
+    color: #3c311d;
+
+    border: none;
+
+    font-weight: 600;
+
+    padding: 12px;
+
+    margin-top: 12px;
+
+}
+
+
+/* --------------------------------------------------
+   16. Room comparison cards
+-------------------------------------------------- */
+
+.room-card {
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 14px;
+
+    padding: 16px;
+
+    margin: 16px 0 !important;
+
+}
+
+.room-card h3 {
+
+    color: white;
+
+}
+
+.room-card .price {
+
+    color: var(--light-gold);
+
+    font-size: 18px;
+
+    font-weight: 600;
+
+    margin: 8px 0;
+
+}
+
+.room-card ul {
+
+    padding-left: 20px;
+
+    margin-bottom: 0;
+
+}
+
+.room-card li {
+
+    margin: 5px 0;
+
+    color: #e5eee9;
+
+}
+
+
+/* --------------------------------------------------
+   17. Footer
+-------------------------------------------------- */
+
+footer {
+
+    text-align: center;
+
+    margin-top: 28px;
+
+    padding: 15px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+}
+
+footer p {
+
+    font-weight: 600;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* --------------------------------------------------
+   18. Tablet responsive layout
+-------------------------------------------------- */
+
+@media (max-width: 850px) {
+
+    .dashboard {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    main {
+
+        padding: 18px;
+
+    }
+
+    article,
+
+    aside {
+
+        padding: 20px;
+
+    }
+
+    #chat {
+
+        height: 300px;
+
+    }
+
+}
+
+
+/* --------------------------------------------------
+   19. Mobile responsive layout
+-------------------------------------------------- */
+
+@media (max-width: 500px) {
+
+    main {
+
+        padding: 10px;
+
+    }
+
+    header {
+
+        margin-bottom: 15px;
+
+    }
+
+    .brand strong {
+
+        font-size: 36px;
+
+    }
+
+    .brand span {
+
+        font-size: 12px;
+
+    }
+
+    article,
+
+    aside {
+
+        padding: 15px;
+
+        border-radius: 16px;
+
+    }
+
+    h1 {
+
+        font-size: 27px;
+
+    }
+
+    h2 {
+
+        font-size: 24px;
+
+    }
+
+    #voice {
+
+        max-width: 145px;
+
+    }
+
+    #chat {
+
+        height: 270px;
+
+        padding: 10px;
+
+    }
+
+    .bubble {
+
+        max-width: 95%;
+
+        font-size: 14px;
+
+        padding: 12px;
+
+    }
+
+    .formgrid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    #guest {
+
+        padding: 13px;
+
+    }
+
+    #chatForm {
+
+        flex-wrap: wrap;
+
+    }
+
+    #box {
+
+        order: -1;
+
+        flex-basis: 100%;
+
+        width: 100%;
+
+    }
+
+    #talk {
+
+        flex: 1;
+
+    }
+
+    #chatForm .primary {
+
+        flex: 1;
+
+    }
+
+    .counts strong {
+
+        font-size: 36px;
+
+    }
+
+    .counts > div {
+
+        padding: 12px;
+
+    }
+
+    #quick button {
+
+        font-size: 12px;
+
+    }
+
+}
+
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
 }
 

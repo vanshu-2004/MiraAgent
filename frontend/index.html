@@ -1,24 +1,603 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mira • Garden House</title>
-<link rel="stylesheet" href="/static/style.css"></head><body>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Mira | AI Hotel Receptionist</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+</head>
+
+<body>
+
 <main>
-<header><div><strong>Mira</strong> &nbsp; / &nbsp; Garden House · Jaipur</div><small id="mode">Local demo</small></header>
-<section><article>
-<div class="row" style="justify-content:space-between"><span class="tag">GUEST CONVERSATION</span><div id="wave"></div></div>
-<h1>How can I help?</h1>
-<div id="controls" class="row"><select id="voice" aria-label="Voice"></select><button id="test">Test voice</button><button id="repeat">Replay</button><button id="stop">Stop</button><label><input type="checkbox" checked id="read"> Speak replies</label></div>
-<div id="chat" role="log"></div>
-<div id="quick" class="row"><button>Compare rooms</button><button>Breakfast and Wi-Fi</button><button>When will housekeeping come?</button><button>What should I pack for Jaipur?</button><button>Status</button><button>Discard</button></div>
-<div id="status" role="status">Test the voice first. Tap Speak once per question.</div>
-<form class="row"><button type="button" id="talk">● Speak</button><input type="text" id="box" maxlength="350" placeholder="Or type a question…" aria-label="Message"><button class="primary">Send</button></form>
-</article>
-<aside><span class="tag">STAFF VIEW · SIMULATION</span><h2>Front desk</h2>
-<small>Reservations and requests from this browser</small>
-<div id="desk"></div>
-<button id="refresh">Refresh desk</button>
-<div class="item"><span class="tag">TRY A MULTI-TURN STAY</span><p>“I need a room tomorrow for two nights.”</p><p>“Three guests under 5000 rupees.”</p><p>“Make it three nights.”</p><p>“Confirm.”</p></div>
-</aside></section>
-<footer>Fictional hotel · English · Use invented details only. Browser speech may use online services. Groq mode sends general questions and hotel FAQ text to Groq. Prefix a question with “Ask Mira” to request AI advice. Demo records stay in local SQLite. No real bookings, staff alerts or calls.</footer>
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="brand">
+
+            <strong>Mira</strong>
+
+            <span>Garden House · Jaipur</span>
+
+        </div>
+
+        <small id="mode">
+
+            Connecting...
+
+        </small>
+
+    </header>
+
+
+    <!-- Main application -->
+
+    <section class="dashboard">
+
+        <!-- Conversation panel -->
+
+        <article>
+
+            <div class="top-row">
+
+                <span class="tag">
+
+                    AI VOICE RECEPTIONIST
+
+                </span>
+
+                <div id="wave"></div>
+
+            </div>
+
+
+            <h1>How can I help you today?</h1>
+
+            <p class="subtitle">
+
+                Ask about rooms, reservations, hotel facilities
+                or housekeeping.
+
+            </p>
+
+
+            <!-- Voice controls -->
+
+            <div id="controls" class="row">
+
+                <select
+                    id="voice"
+                    aria-label="Select voice"
+                ></select>
+
+                <button type="button" id="test">
+
+                    Test voice
+
+                </button>
+
+                <button type="button" id="repeat">
+
+                    Replay
+
+                </button>
+
+                <button type="button" id="stop">
+
+                    Stop
+
+                </button>
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        id="read"
+                        checked
+                    >
+
+                    Speak replies
+
+                </label>
+
+            </div>
+
+
+            <!-- Conversation history -->
+
+            <div
+                id="chat"
+                role="log"
+                aria-live="polite"
+            ></div>
+
+
+            <!-- Quick questions -->
+
+            <div id="quick" class="row">
+
+                <button type="button">
+
+                    Rooms available now
+
+                </button>
+
+                <button type="button">
+
+                    Compare rooms
+
+                </button>
+
+                <button type="button">
+
+                    Which room is better for two days?
+
+                </button>
+
+                <button type="button">
+
+                    Book a room
+
+                </button>
+
+                <button type="button">
+
+                    Housekeeping
+
+                </button>
+
+                <button type="button">
+
+                    Status
+
+                </button>
+
+                <button type="button">
+
+                    Discard
+
+                </button>
+
+            </div>
+
+
+            <!-- Dynamic booking options -->
+
+            <div id="choices" class="row"></div>
+
+
+            <!-- Microphone status -->
+
+            <div id="status" role="status">
+
+                Tap Speak to start your conversation.
+
+            </div>
+
+
+            <!-- Message input -->
+
+            <form id="chatForm" class="row">
+
+                <button
+                    type="button"
+                    id="talk"
+                >
+
+                    🎤 Speak
+
+                </button>
+
+                <input
+                    type="text"
+                    id="box"
+                    maxlength="350"
+                    placeholder="Type your question here..."
+                    aria-label="Message"
+                    autocomplete="off"
+                >
+
+                <button
+                    type="submit"
+                    class="primary"
+                >
+
+                    Send
+
+                </button>
+
+            </form>
+
+
+            <!-- Guest registration form -->
+
+            <form
+                id="guest"
+                hidden
+                autocomplete="off"
+            >
+
+                <span class="tag">
+
+                    GUEST REGISTRATION
+
+                </span>
+
+                <h2 id="quote"></h2>
+
+                <p>
+
+                    Please enter your sample guest details
+                    to continue your reservation.
+
+                </p>
+
+
+                <div class="formgrid">
+
+                    <label>
+
+                        Full Name
+
+                        <input
+                            id="guestName"
+                            type="text"
+                            minlength="2"
+                            maxlength="60"
+                            placeholder="Enter full name"
+                            required
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Mobile Number
+
+                        <input
+                            id="phone"
+                            type="tel"
+                            inputmode="numeric"
+                            maxlength="10"
+                            pattern="[0-9]{10}"
+                            placeholder="10-digit mobile number"
+                            required
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Age
+
+                        <input
+                            id="age"
+                            type="number"
+                            min="18"
+                            max="120"
+                            placeholder="Enter age"
+                            required
+                        >
+
+                    </label>
+
+
+                    <label>
+
+                        Photo ID at Check-in
+
+                        <select
+                            id="identity"
+                            required
+                        >
+
+                            <option value="">
+
+                                Select ID type
+
+                            </option>
+
+                            <option value="Aadhaar">
+
+                                Aadhaar
+
+                            </option>
+
+                            <option value="Passport">
+
+                                Passport
+
+                            </option>
+
+                            <option value="Driving Licence">
+
+                                Driving Licence
+
+                            </option>
+
+                            <option value="Other">
+
+                                Other Photo ID
+
+                            </option>
+
+                        </select>
+
+                    </label>
+
+                </div>
+
+
+                <p class="privacy-note">
+
+                    Use fictional details for this demonstration.
+                    Only the last four mobile digits are stored
+                    along with the guest name and age.
+                    Photo identification is presented at check-in.
+
+                </p>
+
+
+                <div class="row">
+
+                    <button
+                        type="button"
+                        id="sample"
+                    >
+
+                        Fill Sample
+
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="primary"
+                    >
+
+                        Continue to Payment
+
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelDraft"
+                    >
+
+                        Cancel
+
+                    </button>
+
+                </div>
+
+
+                <small
+                    id="guestError"
+                    role="alert"
+                ></small>
+
+            </form>
+
+        </article>
+
+
+        <!-- Hotel information panel -->
+
+        <aside>
+
+            <span class="tag">
+
+                HOTEL DASHBOARD
+
+            </span>
+
+            <h2>Front Desk</h2>
+
+
+            <!-- Room availability -->
+
+            <div id="inventory">
+
+                <small id="stockDay">
+
+                    Available Tonight
+
+                </small>
+
+
+                <div class="counts">
+
+                    <div>
+
+                        Classic
+
+                        <strong id="classicCount">
+
+                            --
+
+                        </strong>
+
+                        <small>of 70 rooms</small>
+
+                    </div>
+
+
+                    <div>
+
+                        Deluxe
+
+                        <strong id="deluxeCount">
+
+                            --
+
+                        </strong>
+
+                        <small>of 40 rooms</small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="total-rooms">
+
+                    Total available rooms
+
+                    <strong id="totalCount">
+
+                        --
+
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Booking information -->
+
+            <span class="tag">
+
+                RESERVATIONS & REQUESTS
+
+            </span>
+
+            <p class="desk-note">
+
+                Activity from this browser session
+
+            </p>
+
+            <div id="desk"></div>
+
+
+            <button
+                type="button"
+                id="refresh"
+            >
+
+                Refresh Dashboard
+
+            </button>
+
+
+            <!-- Room comparison -->
+
+            <div class="item">
+
+                <span class="tag">
+
+                    COMPARE YOUR STAY
+
+                </span>
+
+
+                <div class="room-card">
+
+                    <h3>Classic Room</h3>
+
+                    <p class="price">
+
+                        ₹3,000 / night
+
+                    </p>
+
+                    <ul>
+
+                        <li>Queen-size bed</li>
+
+                        <li>Up to 2 guests</li>
+
+                        <li>Complimentary Wi-Fi</li>
+
+                        <li>Breakfast included</li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="room-card">
+
+                    <h3>Deluxe Room</h3>
+
+                    <p class="price">
+
+                        ₹4,500 / night
+
+                    </p>
+
+                    <ul>
+
+                        <li>King-size bed</li>
+
+                        <li>Additional sofa bed</li>
+
+                        <li>Up to 3 guests</li>
+
+                        <li>Extra floor space</li>
+
+                        <li>Complimentary Wi-Fi</li>
+
+                        <li>Breakfast included</li>
+
+                    </ul>
+
+                </div>
+
+                <small>
+
+                    Taxes included. Room numbers are assigned
+                    after booking confirmation.
+
+                </small>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+
+            Mira AI Hotel Receptionist · Garden House, Jaipur
+
+        </p>
+
+        <small>
+
+            Demonstration application. Use fictional guest details.
+            Payments and hotel service requests are simulated.
+            Browser speech recognition may use online services.
+
+        </small>
+
+    </footer>
+
 </main>
-<script src="/static/app.js"></script></body></html>
+
+
+<!-- JavaScript -->
+
+<script src="/static/app.js"></script>
+
+</body>
+
+</html>
